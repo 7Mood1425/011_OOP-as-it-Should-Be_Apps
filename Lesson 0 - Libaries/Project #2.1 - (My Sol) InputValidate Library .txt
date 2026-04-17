@@ -1,0 +1,151 @@
+
+the Function of int Number is Useless 
+bcz it has a bug...
+
+
+#pragma once
+#include<iostream>
+#include "clsDate.h"
+#include "clsUtil.h"
+
+
+class clsInputValidate
+{
+public:
+
+	static bool IsNumberBetween(int InputNumber, int From, int To)
+	{
+		if (InputNumber <= From || InputNumber >= To)
+			return false;
+		else
+			return true;
+	}
+
+	static bool IsNumberBetween(double InputNumber, double From,double To)
+	{
+		if (InputNumber <= From || InputNumber >= To)
+			return false;
+		else
+			return true;
+	}
+
+	static bool IsDateBetween(clsDate InputDate, clsDate From, clsDate To)
+	{      
+
+		if (clsDate::IsDate1AfterDate2(InputDate, To))
+		{
+			clsUtil::Swap(From, To);
+		}
+		if ((clsDate::IsDate1BeforeDate2(InputDate, From) || clsDate::IsDate1AfterDate2(InputDate, To)))
+		{
+			return false;
+		}
+		else
+			return true;
+			
+	}
+
+	static int ReadIntNumber(string ErorrMassge)
+	{
+		int Choice = 0;
+
+		do
+		{
+			cin >> Choice;
+			if (Choice < 1 || Choice>6)
+			{
+				cout << ErorrMassge << endl;
+			}
+		} while (Choice < 1 || Choice > 6);
+
+		return Choice;
+		
+	}
+		
+	static short ReadIntNumberBetween(int From,int To,string ErorrMassge) 
+	{
+		short Choice = 0;
+
+		do
+		{
+			cin >> Choice;
+			if (Choice < 1 || Choice>6)
+			{
+				cout << ErorrMassge << endl;
+			}
+		} while (Choice < 1 || Choice > 6);
+
+		return Choice;
+	}
+
+	static bool IsValidDate(clsDate Date)
+	{
+		if (Date.Day < 1 || Date.Day>31)
+			return false;
+		if (Date.Month < 1 || Date.Month>12)
+			return false;
+		if (Date.Month == 2)
+		{
+			if (clsDate::isLeapYear(Date.Year))
+			{
+				if (Date.Day > 29);
+				return false;
+			}
+			else
+			{
+				if (Date.Day > 28)
+					return false;
+			}
+		}
+		short DaysInMonth = clsDate::NumberOfDaysInAMonth(Date.Year, Date.Month);
+		if (Date.Day > DaysInMonth)
+			return false;
+		else
+			return true;
+	}
+	
+};
+
+
+
+
+main page;;;;
+
+
+
+
+
+
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+#include "clsInputValidate.h"
+
+using namespace std;
+           
+int main()
+{
+  
+    cout << clsInputValidate::IsNumberBetween(0, 1, 10) << endl;
+    cout << clsInputValidate::IsNumberBetween(10.4, 1.2,10.5) << endl;
+
+    cout << clsInputValidate::IsDateBetween(clsDate(),clsDate(8,12,2024), clsDate(31, 12, 2025)) << endl;
+    cout << clsInputValidate::IsDateBetween(clsDate(),clsDate(31, 12, 2025), clsDate(8,12,2024)) << endl;
+
+    cout << "\nPlease Enter a Number:\n";
+    int x = clsInputValidate::ReadIntNumber("Invalid Number, Enter again:\n");
+    cout << "X = " << x;
+
+    cout << "Choose what do you want to do? [1 to 6]? ";
+    int Y = clsInputValidate::ReadIntNumberBetween(1, 6, "Number is Not Within Range, Enter a Number Between [1 to 6]? ");
+    cout << "Y= " << Y << endl;
+
+    cout << clsDate::IsValidDate(clsDate(33, 12, 2024)) << endl;
+
+    //system("pause>0");
+    return 0;
+};
+

@@ -1,0 +1,101 @@
+#pragma once
+#include <iomanip>
+#include <iostream>
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+
+using namespace std;
+
+class clsTransfreScreen :protected clsScreen
+{
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
+
+    }
+
+    static string _ReadAccountNumber1()
+    {
+        string AccountNumber = "";
+        cout << "\nPlease Enter Account Number to transfer From: ";
+         AccountNumber = clsInputValidate::ReadString();
+        return AccountNumber;
+
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nClient with [" << AccountNumber << "] dose not Exit.\n";
+            AccountNumber = clsInputValidate::ReadString();
+        }
+        return AccountNumber;
+    }
+
+    static string _ReadAccountNumber2()
+    {
+        cout << "\nPlease Enter Account Number to transfer to: ";
+        string AccountNumber = clsInputValidate::ReadString();
+        return AccountNumber;
+
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nClient with [" << AccountNumber << "] dose not Exit.\n";
+            AccountNumber = clsInputValidate::ReadString();
+        }
+        return AccountNumber;
+    }
+
+    static float _ReadAmount(clsBankClient SourceClient)    
+    {
+        float Amount;  
+        cout << "Enter Transfer Amount? ";
+        Amount = clsInputValidate::ReadFloatNumber();
+
+        while (Amount > SourceClient.AccountBalance)
+        {
+            cout << "\nAmount Exceeds the availabe Balance, Enter Another Amount ? ";
+            Amount = clsInputValidate::ReadFloatNumber();
+        }
+        return Amount;   
+    }
+
+public:
+
+    static void ShowTransferScreen()  
+    {
+        _DrawScreenHeader("\t  Transfer Screen");
+        
+        clsBankClient SourceClient = clsBankClient::Find(_ReadAccountNumber1());
+
+        _PrintClient(SourceClient);
+
+        clsBankClient DestinationClient= clsBankClient::Find(_ReadAccountNumber2());
+
+        _PrintClient(DestinationClient);
+
+        float Amount = _ReadAmount(SourceClient);
+       
+        cout << "\nAre you sure you want to perform this transaction ?y/n ";
+        char Answer = 'n';
+        cin >> Answer;
+
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            if (SourceClient.Transfer(Amount, DestinationClient))
+            {
+                cout << "\nTransfer Done Successfully.\n\n";
+            }
+            else
+            {
+                cout << "\nTransfer Faild \n";
+            }
+        }
+        _PrintClient(SourceClient);
+        _PrintClient(DestinationClient);
+    };
+     
+};
+

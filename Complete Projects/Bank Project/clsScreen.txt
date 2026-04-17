@@ -1,0 +1,50 @@
+#pragma once
+#pragma warning(disable:4669)
+
+#include <iostream>
+#include <string>
+#include "clsPerson.h"
+#include "clsString.h"
+#include "Global.h"
+#include "clsBankClient.h"
+#include "clsDate.h"
+#include <vector>
+#include <fstream>
+   
+using namespace std;
+
+class clsScreen
+{
+protected:
+	
+	static void _DrawScreenHeader(string Title, string SubTitle = "")
+	{
+		cout << "\t\t\t\t\t_______________________________________________\n";
+		cout << "\n\t\t\t\t\t     " << Title;
+		if (SubTitle != "")
+		{
+			cout << "\n\t\t\t\t\t  " << SubTitle;
+		}
+		cout << "\n\t\t\t\t\t_______________________________________________\n";
+		 
+		cout << "\n\t\t\t\t\tUser: " << CurrentUser.UserName << endl;
+		cout << "\n\t\t\t\t\tDate: " << clsDate::DateToString(clsDate()) << "\n\n";
+	}
+
+	static bool CheckAccessRights(clsUser::enPermissions permission)
+	{
+		if (!CurrentUser.CheckAccessPermission(permission))
+		{
+			cout << "\t\t\t\t\t_______________________________________________________";  
+			cout << "\n\n\t\t\t\t\t\t  Access Denied! Please Contact your Admin\n";
+			cout << "\t\t\t\t\t_______________________________________________________";
+			return false;
+		}
+		else
+		{
+			return true;
+		}
+	}
+
+};
+

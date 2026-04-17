@@ -1,0 +1,143 @@
+#pragma once
+#include<iostream>
+#include<string>
+#include "clsDate.h"
+#include "clsUtil.h"
+
+
+class clsInputValidate
+{
+public:
+
+	static bool IsNumberBetween(short InputNumber, short From, short To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsNumberBetween(int InputNumber, int From, int To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsNumberBetween(double InputNumber, double From, double To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsDateBetween(clsDate Date, clsDate From, clsDate To)
+	{
+		//Date=>From && Date<=To;
+
+		if ((clsDate::IsDate1AfterDate2(Date, From) || clsDate::IsDate1EqualDate2(Date, From))
+			&&
+			(clsDate::IsDate1BeforeDate2(Date, To) || clsDate::IsDate1EqualDate2(Date, To))
+			)
+		{
+			return true;
+		}
+
+		//Date=>To && Date<=From
+		if ((clsDate::IsDate1AfterDate2(To, From) || clsDate::IsDate1EqualDate2(To, From))
+			&&
+			(clsDate::IsDate1BeforeDate2(Date, From) || clsDate::IsDate1EqualDate2(Date, From))
+			)
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	static int ReadIntNumber(string ErrorMassge = " ")
+	{
+		int Number = 0;
+
+		while (!(cin >> Number))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << ErrorMassge;
+		}
+		return Number;
+	}
+
+	static float ReadFloatNumber(string ErrorMassge = " ")
+	{
+		float Number = 0;
+
+		while (!(cin >> Number))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << ErrorMassge;
+		}
+		return Number;
+	}
+
+	static double ReadIntDblNumber(string ErrorMassge = " ")
+	{
+		double Number = 0;
+
+		while (!(cin >> Number))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << ErrorMassge;
+		}
+		return Number;
+	}
+
+	static string ReadString()
+	{
+		string S1 = "";
+		getline(cin>>ws, S1);
+		return S1;
+	}
+
+	static int ReadIntNumberBetween(int From, int To, string ErorrMassge)
+	{
+		int Number = ReadIntNumber();
+		while (!IsNumberBetween(Number, From, To))
+		{
+			cout << ErorrMassge;
+			Number = ReadIntNumber();
+		}
+		return Number;
+	}
+
+	static short ReadShortNumberBetween(short From, short To, string ErorrMassge)
+	{
+		short Number = ReadIntNumber();
+		while (!IsNumberBetween(Number, From, To))
+		{
+			cout << ErorrMassge;
+			Number = ReadIntNumber();
+		}
+		return Number;
+	}
+
+	static double ReadDblNumberBetween(double From, double To, string ErorrMassge)
+	{
+		double Number = ReadIntNumber();
+		while (!IsNumberBetween(Number, From, To))
+		{
+			cout << ErorrMassge;
+			Number = ReadIntNumber();
+		}
+		return Number;
+	}
+
+	static bool IsValidDate(clsDate Date)
+	{
+		return clsDate::IsValidDate(Date);
+	};
+};

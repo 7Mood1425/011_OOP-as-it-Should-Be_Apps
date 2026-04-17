@@ -1,0 +1,71 @@
+#pragma once
+#include <iomanip>
+#include <iostream>
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+#include "clsUser.h"
+#include "clsDate.h"
+#include "Global.h"
+using namespace std;
+
+class clsLoginRegister :protected clsScreen
+{
+private:
+
+
+    static void PrintLoginRegisterRecordLine(clsUser::stLoginRegisterRecord LoginRegister)
+    {
+
+        cout << setw(8) << left << "" << "| " << setw(25) << left << LoginRegister.DateTime;
+        cout << "| " << setw(15) << left << LoginRegister.UserName;
+        cout << "| " << setw(15) << left << LoginRegister.Password;
+        cout << "| " << setw(10) << left << LoginRegister.Permissions;
+
+    }
+
+public:
+
+    static void ShowLoginRegisterList()
+    {
+        if (!CheckAccessRights(clsUser::enPermissions::pShowLogInRegister))
+        {
+            return; //this will exit the function and it will not contune.../
+        }
+
+
+        vector <clsUser::stLoginRegisterRecord> vLoginRegister = clsUser::GetLoginRegisterList();
+
+        string Title = "\tLoginRegister List Screen";
+        string SubTitle = "\t    (" + to_string(vLoginRegister.size()) + ") LoginRegister(s).";
+
+        _DrawScreenHeader(Title, SubTitle);
+
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+        cout << setw(8) << left << "" << "| " << left << setw(25) << "Date/Time";
+        cout << "| " << left << setw(15) << "UserName";
+        cout << "| " << left << setw(15) << "Password";
+        cout << "| " << left << setw(10) << "Permission";
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+        if (vLoginRegister.size() == 0)
+            cout << "\t\t\t\tNo Users Available In the System!";
+        else
+
+            for (clsUser::stLoginRegisterRecord LoginRegisters : vLoginRegister)
+            {
+
+                PrintLoginRegisterRecordLine(LoginRegisters);
+                cout << endl;
+            }
+
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+
+    }
+
+};
+

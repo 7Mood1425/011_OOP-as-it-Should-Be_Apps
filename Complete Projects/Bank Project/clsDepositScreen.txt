@@ -1,0 +1,97 @@
+#pragma once
+#include <iomanip>
+#include <iostream>
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+
+using namespace std;
+
+class clsDepositScreen :protected clsScreen
+{
+
+private:
+
+    static void _ReadClientInfo(clsBankClient& Client)
+    {
+        cout << "\nEnter FirstName:";
+        Client.FirstName = clsInputValidate::ReadString();
+
+        cout << "\nEnter LastName:";
+        Client.LastName = clsInputValidate::ReadString();
+
+        cout << "\nEnter Email:";
+        Client.Email = clsInputValidate::ReadString();
+
+        cout << "\nEnter Phone:";
+        Client.Phone = clsInputValidate::ReadString();
+
+        cout << "\nEnter PinCode:";
+        Client.PinCode = clsInputValidate::ReadString();
+
+        cout << "\nEnter Account Balance:";
+        Client.AccountBalance = clsInputValidate::ReadFloatNumber();
+
+    }
+
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
+
+    }
+
+    static string _ReadAccountNumber()
+    {
+        cout << "\n\n" << setw(37) << left << "" << "Please Enter AccountNumber : ";
+        string AccountNumber = clsInputValidate::ReadString();
+        return AccountNumber;
+
+    }
+
+
+public:
+
+    static void ShowDepositScreen()
+    {
+        _DrawScreenHeader("\t    Deposit Screen");
+        
+
+        string AccountNumber = _ReadAccountNumber();
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nClient with [" << AccountNumber << "] dose not Exit.\n";
+            AccountNumber = _ReadAccountNumber();
+        }
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+        _PrintClient(Client1);
+
+        double Amount = 0;
+        cout << "\nPlease enter deposit amount? ";
+        Amount = clsInputValidate::ReadIntDblNumber();
+
+        cout << "\nAre you sure want to perform this transaction ? ";
+        char Answer = 'n';
+        cin >> Answer;
+
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Client1.Deposit(Amount);
+            cout << "\nAmount Deposited Successfully.\n";
+            cout << "\nNew Balance is:" << Client1.AccountBalance << endl;
+        }
+        else
+        {
+            cout << "\nOpretion was cancelled\n";
+        }
+    };
+
+};

@@ -1,0 +1,153 @@
+#pragma once
+#include<iostream>
+#include<string>
+#include "clsDate.h"
+#include "clsUtil.h"
+
+
+class clsInputValidate
+{
+public:
+
+	static bool IsNumberBetween(short InputNumber, short From, short To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsNumberBetween(int InputNumber, int From, int To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsNumberBetween(double InputNumber, double From, double To)
+	{
+		if (InputNumber >= From && InputNumber <= To)
+			return true;
+		else
+			return false;
+	}
+
+	static bool IsDateBetween(clsDate Date, clsDate From, clsDate To)
+	{
+		//Date=>From && Date<=To;
+
+		if ((clsDate::IsDate1AfterDate2(Date, From) || clsDate::IsDate1EqualDate2(Date, From))
+			&&
+			(clsDate::IsDate1BeforeDate2(Date, To) || clsDate::IsDate1EqualDate2(Date, To))
+			)
+		{
+			return true;
+		}
+
+		//Date=>To && Date<=From
+		if ((clsDate::IsDate1AfterDate2(To, From) || clsDate::IsDate1EqualDate2(To, From))
+			&&
+			(clsDate::IsDate1BeforeDate2(Date, From) || clsDate::IsDate1EqualDate2(Date, From))
+			)
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	static int ReadIntNumber(string ErrorMassge = " ")
+	{
+		int Number = 0;
+
+		while (!(cin >> Number))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << ErrorMassge;
+		}
+		return Number;
+	}
+
+	static double ReadIntDblNumber(string ErrorMassge = " ")
+	{
+		double Number = 0;
+
+		while (!(cin >> Number))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << ErrorMassge;
+		}
+		return Number;
+	}
+
+	static int ReadIntNumberBetween(int From, int To, string ErorrMassge)
+	{
+		int Number = ReadIntNumber();
+		while (!IsNumberBetween(Number, From, To))
+		{
+			cout << ErorrMassge;
+			Number = ReadIntNumber();
+		}
+		return Number;
+	}
+
+	static double ReadDblNumberBetween(double From, double To, string ErorrMassge)
+	{
+		double Number = ReadIntNumber();
+		while (!IsNumberBetween(Number, From, To))
+		{
+			cout << ErorrMassge;
+			Number = ReadIntNumber();
+		}
+		return Number;
+	}
+
+	static bool IsValidDate(clsDate Date)
+	{
+		return clsDate::IsValidDate(Date);
+	};
+};
+
+
+
+
+main Page;;;;;;;;
+
+
+
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+#include "clsInputValidate.h"
+
+using namespace std;
+           
+int main()
+{
+  
+    cout << clsInputValidate::IsNumberBetween(0, 1, 10) << endl;
+    cout << clsInputValidate::IsNumberBetween(10.4, 1.2,10.5) << endl;
+
+    cout << clsInputValidate::IsDateBetween(clsDate(),clsDate(8,12,2024), clsDate(31, 12, 2025)) << endl;
+    cout << clsInputValidate::IsDateBetween(clsDate(),clsDate(31, 12, 2025), clsDate(8,12,2024)) << endl;
+
+    cout << "\nPlease Enter a Number:\n";
+    int x = clsInputValidate::ReadIntNumber("Invalid Number, Enter again:\n");
+    cout << "X = " << x;
+
+    cout << "\n\nChoose what do you want to do? [1 to 6]? ";
+    int Y = clsInputValidate::ReadIntNumberBetween(1, 6, "Number is Not Within Range, Enter a Number Between [1 to 6]? ");
+    cout << "Y= " << Y << endl;
+
+    cout << clsInputValidate::IsValidDate(clsDate(35, 12, 2024)) << endl;
+
+    //system("pause>0");
+    return 0;
+};
+

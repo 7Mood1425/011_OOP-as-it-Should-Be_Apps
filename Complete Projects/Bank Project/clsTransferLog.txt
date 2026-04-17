@@ -1,0 +1,73 @@
+#include <iomanip>
+#include <iostream>
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+#include "ClsBankClient.h"
+#include "clsDate.h"
+#include "Global.h"
+using namespace std;
+
+
+class clsTransferLog :protected  clsScreen
+{
+private:
+
+
+    static void PrintLoginRegisterRecordLine(clsBankClient::stTrnsferLogRecord TransferLogRegister)
+    {
+
+        cout << setw(8) << left << "" << "| " << setw(23) << left << TransferLogRegister.DateTime;
+        cout << "| " << setw(10) << left << TransferLogRegister.SourceAccountNumber;
+        cout << "| " << setw(10) << left << TransferLogRegister.DestinationAccountNumber;
+        cout << "| " << setw(10) << left << TransferLogRegister.Amount;
+        cout << "| " << setw(10) << left << TransferLogRegister.srcBalanceAfter;
+        cout << "| " << setw(10) << left << TransferLogRegister.destBalanceAfter;
+        cout << "| " << setw(10) << left << TransferLogRegister.UserName;
+
+    }
+
+public:
+
+    static void ShowTransferScreen()
+    {
+
+        vector <clsBankClient::stTrnsferLogRecord> vTransferLogRegister = clsBankClient::GetTransferLogList();
+
+        string Title = "\tTransfer Log Register List Screen";
+        string SubTitle = "\t    (" + to_string(vTransferLogRegister.size()) + ") Transfer Log Register(s).";
+
+        _DrawScreenHeader(Title, SubTitle);
+
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+        cout << setw(8) << left << "" << "| " << left << setw(23) << "Date/Time";
+        cout << "| " << left << setw(10) << "SouAcc No";
+        cout << "| " << left << setw(10) << "DesAcc No";
+        cout << "| " << left << setw(10) << "DesAcc Ba";
+        cout << "| " << left << setw(10) << "SouAcc Ba";
+        cout << "| " << left << setw(10) << "Amount";
+        cout << "| " << left << setw(10) << "UserName";
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+        if (vTransferLogRegister.size() == 0)
+            cout << "\t\t\t\tNo Users Available In the System!";
+        else
+
+            for (clsBankClient::stTrnsferLogRecord Record : vTransferLogRegister)
+            {
+
+                PrintLoginRegisterRecordLine(Record);
+                cout << endl;
+            }
+
+        cout << "\n_____________________________________________________________";
+        cout << "__________________________________________________\n" << endl;
+
+
+    }
+
+
+};
+

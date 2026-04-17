@@ -1,0 +1,181 @@
+#pragma once
+using namespace std;
+#include <iostream>
+#include "clsInputValidate.h"
+#include "clsClientListScreen.h"
+#include "clsAddNewClientScreen.h"
+#include "clsDeleteClientScreen.h"
+#include "clsScreen.h"
+#include "clsUpdateClientScreen.h"
+#include "clsFindClientScreen.h"
+#include "clsTransactionsScreen.h"
+#include "clsManageUsersScreen.h"
+#include "clsLoginScreen.h"
+#include "clsLoginRegister.h"
+#include "Global.h"
+
+class clsMainScreen : protected clsScreen
+{
+
+private:
+
+	enum enMainMenueOptions { eListClients = 1, eAddClient = 2, eDeleteClient = 3, eUpdateClient = 4,
+		eFindClient = 5, eTransactions = 6, eManageUsers = 7, eLoginResister = 8 , eLogout = 9 };
+
+	static short _ReadMainMenueOptions()
+	{
+		cout << setw(37) << left << "" << "Choose What do you want to do [1 - 9] ? ";
+		short Choice = clsInputValidate::ReadShortNumberBetween(1, 9, "Invalid Number, Enter again : ");
+		return Choice;
+	}
+
+	static void _ShowAllClientsScreen()
+	{
+		clsClientListScreen::ShowClientsList();
+	}
+
+	static void _ShowAddNewClientsScreen()
+	{
+		clsAddNewClientScreen::ShowAddNewClientScreen();
+	}
+
+	static void _ShowDeleteClientsScreen()
+	{
+		clsDeleteClientScreen::ShowDeleteClientScreen();
+	}
+
+	static void _ShowUpdateClientsScreen()
+	{
+		clsUpdateClientScreen::ShowUpdateClientScreen();
+	}
+	   
+	static void _ShowFindClientsScreen()
+	{
+		clsFindClientScreen::ShowFindClientScreen();
+	}
+
+	static void _ShowTransactionsScreen()
+	{
+		clsTransactionsScreen::ShowTransactionsMenue();
+	}
+
+	static void _ShowManageUsersScreen()
+	{
+		clsManageUsersScreen::ShowManageUsersMenue();
+	}
+
+	static void _ShowLoginRegisterScreen()
+	{
+		clsLoginRegister::ShowLoginRegisterList();
+	}
+
+	static void _GoBackToMenueScreen()
+	{
+		cout << setw(50) << left << "\n\n\n\tPress any key to go back to Main Menue....\n";
+		system("pause>0");
+		ShowMainMenue();
+
+	}
+
+	static void _Logout()
+	{
+		CurrentUser = clsUser::Find("", "");
+		//then it will go back to main function
+
+	}
+
+	static void _PerfromMainMenueOption(enMainMenueOptions MainMenueOptions)
+	{
+		switch (MainMenueOptions)
+		{
+		case enMainMenueOptions::eListClients:
+		{
+			system("cls");
+			_ShowAllClientsScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eAddClient:
+		{
+			system("cls");
+			_ShowAddNewClientsScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eDeleteClient:
+			system("cls");
+			_ShowDeleteClientsScreen();
+			_GoBackToMenueScreen();
+			break;
+		case enMainMenueOptions::eUpdateClient:
+		{
+			system("cls");
+			_ShowUpdateClientsScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eFindClient:
+		{
+			system("cls");
+			_ShowFindClientsScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eTransactions:
+		{
+			system("cls");
+			_ShowTransactionsScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eManageUsers:
+		{
+			system("cls");
+			_ShowManageUsersScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eLoginResister:
+		{
+			system("cls");
+			_ShowLoginRegisterScreen();
+			_GoBackToMenueScreen();
+			break;
+		}
+		case enMainMenueOptions::eLogout:
+		{
+			system("cls");
+
+			_Logout();
+		}
+		}
+	}
+
+
+public:
+	static void ShowMainMenue()
+	{
+		system("cls");
+		_DrawScreenHeader("\t\tMain Screen");
+		
+
+		cout << setw(37) << left << "" << "==================================================" << endl;
+		cout << setw(37) << left << "" << "\t\t\tMain Menue\n";
+		cout << setw(37) << left << "" << "==================================================\n" << endl;
+		cout << setw(37) << left << "" << "\t[1] Show Client List.\n";
+		cout << setw(37) << left << "" << "\t[2] Add New Client.\n";
+		cout << setw(37) << left << "" << "\t[3] Delete Client.\n";
+		cout << setw(37) << left << "" << "\t[4] Update Client.\n";
+		cout << setw(37) << left << "" << "\t[5] Find Client .\n";
+		cout << setw(37) << left << "" << "\t[6] Transactions.\n";
+		cout << setw(37) << left << "" << "\t[7] Mange Users.\n";
+		cout << setw(37) << left << "" << "\t[8] Login Register.\n";
+		cout << setw(37) << left << "" << "\t[9] Logout.\n";
+		cout << setw(37) << left << "" << "==================================================" << endl;
+
+		_PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOptions());
+
+	}
+
+};
+

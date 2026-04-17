@@ -1,0 +1,377 @@
+#pragma once
+#include <iostream>
+#include <string>
+#include "clsDate.h"
+
+using namespace std;
+
+class clsUtil
+{
+   
+public:
+    enum enCharType {
+        SamallLetter = 1, CapitalLetter = 2,
+        Digit = 3, MixChars = 4, SpecialCharacter = 5
+    };
+
+    static void  Srand()
+    {
+        //Seeds the random number generator in C++, called only once
+        srand((unsigned)time(NULL));
+    }
+
+    static  int RandomNumber(int From, int To)
+    {
+        //Function to generate a random number
+        int randNum = rand() % (To - From + 1) + From;
+        return randNum;
+    }
+
+    static char GetRandomCharacter(enCharType CharType)
+    {
+
+        //updated this method to accept mixchars
+        if (CharType == MixChars)
+        {
+            //Capital/Samll/Digits only
+            CharType = (enCharType)RandomNumber(1, 3);
+
+        }
+
+        switch (CharType)
+        {
+
+        case enCharType::SamallLetter:
+        {
+            return char(RandomNumber(97, 122));
+            break;
+        }
+        case enCharType::CapitalLetter:
+        {
+            return char(RandomNumber(65, 90));
+            break;
+        }
+        case enCharType::SpecialCharacter:
+        {
+            return char(RandomNumber(33, 47));
+            break;
+        }
+        case enCharType::Digit:
+        {
+            return char(RandomNumber(48, 57));
+            break;
+        }
+    defualt:
+        {
+            return char(RandomNumber(65, 90));
+            break;
+        }
+        }
+    }
+
+    static  string GenerateWord(enCharType CharType, short Length)
+
+    {
+        string Word;
+
+        for (int i = 1; i <= Length; i++)
+
+        {
+
+            Word = Word + GetRandomCharacter(CharType);
+
+        }
+        return Word;
+    }
+
+    static string  GenerateKey(enCharType CharType = CapitalLetter)
+    {
+
+        string Key = "";
+
+
+        Key = GenerateWord(CharType, 4) + "-";
+        Key = Key + GenerateWord(CharType, 4) + "-";
+        Key = Key + GenerateWord(CharType, 4) + "-";
+        Key = Key + GenerateWord(CharType, 4);
+
+
+        return Key;
+    }
+
+    static void GenerateKeys(short NumberOfKeys, enCharType CharType)
+    {
+
+        for (int i = 1; i <= NumberOfKeys; i++)
+
+        {
+            cout << "Key [" << i << "] : ";
+            cout << GenerateKey(CharType) << endl;
+        }
+
+    }
+
+    static void FillArrayWithRandomNumbers(int arr[100], int arrLength, int From, int To)
+    {
+        for (int i = 0; i < arrLength; i++)
+            arr[i] = RandomNumber(From, To);
+    }
+
+    static void FillArrayWithRandomWords(string arr[100], int arrLength, enCharType CharType, short Wordlength)
+    {
+        for (int i = 0; i < arrLength; i++)
+            arr[i] = GenerateWord(CharType, Wordlength);
+
+    }
+
+    static void FillArrayWithRandomKeys(string arr[100], int arrLength, enCharType CharType)
+    {
+        for (int i = 0; i < arrLength; i++)
+            arr[i] = GenerateKey(CharType);
+    }
+
+    static  void Swap(int& A, int& B)
+    {
+        int Temp;
+
+        Temp = A;
+        A = B;
+        B = Temp;
+    }
+
+    static  void Swap(double& A, double& B)
+    {
+        double Temp;
+
+        Temp = A;
+        A = B;
+        B = Temp;
+    }
+
+    static  void Swap(bool& A, bool& B)
+    {
+        bool Temp;
+
+        Temp = A;
+        A = B;
+        B = Temp;
+    }
+
+    static  void Swap(char& A, char& B)
+    {
+        char Temp;
+
+        Temp = A;
+        A = B;
+        B = Temp;
+    }
+
+    static  void Swap(string& A, string& B)
+    {
+        string Temp;
+
+        Temp = A;
+        A = B;
+        B = Temp;
+    }
+
+    static  void Swap(clsDate& A, clsDate& B)
+    {
+        clsDate::SwapDates(A, B);
+
+    }
+
+    static  void ShuffleArray(int arr[100], int arrLength)
+    {
+
+        for (int i = 0; i < arrLength; i++)
+        {
+            Swap(arr[RandomNumber(1, arrLength) - 1], arr[RandomNumber(1, arrLength) - 1]);
+        }
+
+    }
+
+    static  void ShuffleArray(string arr[100], int arrLength)
+    {
+
+        for (int i = 0; i < arrLength; i++)
+        {
+            Swap(arr[RandomNumber(1, arrLength) - 1], arr[RandomNumber(1, arrLength) - 1]);
+        }
+
+    }
+
+    static string  Tabs(short NumberOfTabs)
+    {
+        string t = "";
+
+        for (int i = 1; i < NumberOfTabs; i++)
+        {
+            t = t + "\t";
+            cout << t;
+        }
+        return t;
+
+    }
+
+    static string  EncryptText(string Text, short EncryptionKey)
+    {
+
+        for (int i = 0; i <= Text.length(); i++)
+        {
+
+            Text[i] = char((int)Text[i] + EncryptionKey);
+
+        }
+
+        return Text;
+
+    }
+
+    static string  DecryptText(string Text, short EncryptionKey)
+    {
+
+        for (int i = 0; i <= Text.length(); i++)
+        {
+
+            Text[i] = char((int)Text[i] - EncryptionKey);
+
+        }
+        return Text;
+
+    }
+
+};
+
+
+
+
+
+
+
+main page;;;
+
+
+
+
+
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+#include"clsUtil.h"
+
+using namespace std;
+           
+int main()
+{
+    clsUtil::Srand();
+    cout << clsUtil::RandomNumber(1, 10)<<endl;
+    cout << clsUtil::GetRandomCharacter(clsUtil::MixChars)<<endl;
+    cout << clsUtil::GenerateWord(clsUtil::CapitalLetter,5)<<endl;
+    cout << clsUtil::GenerateKey(clsUtil::SamallLetter)<<endl;
+     clsUtil::GenerateKeys(10,clsUtil::MixChars);
+     //---------------
+
+     //Swap int
+     int x = 10, y = 20;
+     cout << "\n\nX = " << x <<  ", Y = " << y << endl;
+     clsUtil::Swap(x,y);
+     cout << "X = " << x <<  ", Y = " << y << endl;
+     //---------------
+
+
+       //Swap double
+     double a = 13.2, b = 20.5;
+     cout << "\n\nX = " << a <<  ", Y = " << b << endl;
+     clsUtil::Swap(a,b);
+     cout << "X = " << a <<  ", Y = " << b << endl;
+     //---------------
+
+
+     
+       //Swap string
+     string S1 = "Ahmed", S2 = "Saeed";
+     cout << "\n\n" << S1 <<  " " << S2 << endl;
+     clsUtil::Swap(S1, S2);
+     cout << "" << S1 <<  " " << S2 << endl;
+     //---------------
+
+     //swap Date
+     clsDate D1(1,1,2025), D2(1, 1, 2030);
+     cout << endl<<D1.DateToString() << " , " << D2.DateToString() << endl;
+     clsUtil::Swap(D1, D2);
+     cout << D1.DateToString() << " , " << D2.DateToString() << endl;
+
+    //---------------
+
+     //Shuffle Array
+
+     
+     int Arr1[] = { 1, 2, 3, 4, 5 };
+     clsUtil::ShuffleArray(Arr1, 5);
+     cout << "\n\nArray after shuffle:\n";
+     for (int i = 0; i < 5; i++)
+     {
+         cout << Arr1[i] << " ";
+     }
+
+     //string Array
+     string Arr2[] = { "Ahmed","Saeed ","Ulislam ","Ali","Rawaz" };
+     clsUtil::ShuffleArray(Arr2, 5);
+     cout << "\n\nArray after shuffle:\n";
+     for (int i = 0; i < 5; i++)
+     {
+         cout << Arr2[i] << " ";
+     }
+
+     int Arr3[5];
+     clsUtil::FillArrayWithRandomNumbers(Arr3, 5);
+     cout << "\n\nArray after fill: \n";
+     for (int i = 0; i < 5; i++)
+     {
+         cout << Arr3[i] << " ";
+     }
+
+
+   string Arr4[5];
+     clsUtil::FillArrayWithRandomWords(Arr4,5,clsUtil::CapitalLetter,4);
+     cout << "\n\nArray after fill: \n";
+     for (int i = 0; i < 5; i++)
+     {
+         cout << Arr4[i] <<endl;
+     }
+
+     string Arr5[5];
+     clsUtil::FillArrayWithRandomKeys(Arr5,5,clsUtil::MixChars);
+     cout << "\n\nArray after fill: \n";
+     for (int i = 0; i < 5; i++)
+     {
+         cout << Arr5[i] <<endl;
+     }
+
+     cout << "\n\nNext1 " << clsUtil::Tabs(3) << " Next2" << endl;
+
+     const short EncryptionKey = 2;
+
+     string TextAfterEncryption, TextAfterDecryption;
+     string Text = "Ahmed Saeed";
+     TextAfterEncryption = clsUtil::EncryptText(Text, EncryptionKey);
+     TextAfterDecryption = clsUtil::DecryptText(Text, EncryptionKey);
+
+     cout << "\nText Before Encryption : ";
+     cout << Text << endl;
+
+      cout << "\nText After Encryption : ";
+     cout << TextAfterEncryption << endl;
+
+
+    system("pause>0");
+    return 0;
+};
+
+
+
+
